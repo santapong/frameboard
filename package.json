@@ -1,0 +1,50 @@
+{
+  "name": "frameboard",
+  "version": "0.8.0",
+  "description": "Self-hosted, MIT-licensed formal infinite-canvas architecture & planning workspace with 24 NodeKinds, Visual PR review, and bounded MCP agent interop.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:client": "vite",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:client && npm run build:server",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
+    "start": "node dist-server/server/index.js",
+    "start:mcp": "node dist-server/mcp/index.js",
+    "test:unit": "node --import tsx --test tests/unit/*.test.ts",
+    "test:integration": "node --import tsx --test tests/integration/*.test.ts",
+    "test": "npm run test:unit && npm run test:integration",
+    "validate:boards": "tsx scripts/validate-boards.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/noto-sans-thai": "^5.2.5",
+    "@hono/node-server": "^1.13.8",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@octokit/rest": "^22.0.1",
+    "@xyflow/react": "^12.4.4",
+    "better-auth": "^1.7.32",
+    "hono": "^4.7.4",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^0.487.0",
+    "pino": "^10.4.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

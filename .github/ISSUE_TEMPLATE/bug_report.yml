@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible bug in Frameboard
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear summary of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open board ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, Node.js version, Docker vs local
+      placeholder: "Linux / Chrome 131 / Node 24.x"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Logs, screenshots, or Thai/IME details
+      description: Attach console errors or screenshots (remove private URLs/tokens).

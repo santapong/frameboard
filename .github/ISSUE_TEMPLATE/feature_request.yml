@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an improvement to Frameboard
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or job to be done
+      description: What workflow is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the ideal interaction, UI, or API/MCP behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Canvas / Frames / Shapes
+        - Structured Widgets (Checklist / Kanban / Table / Markdown)
+        - Export / Spec View / Thai IME
+        - AI Agent / MCP / Proposals
+        - Self-hosting / Docker / Docs

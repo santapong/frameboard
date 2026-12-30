@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema/frameboard.v2.schema.json",
+  "edges": [
+    {
+      "arrowEnd": "arrow",
+      "id": "e_actor_gateway",
+      "label": "HTTPS",
+      "source": "n_actor",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "n_gateway",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "id": "e_gateway_db",
+      "label": "SQL (WAL)",
+      "source": "n_gateway",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "n_db",
+      "targetPort": "left"
+    }
+  ],
+  "id": "example_auth_service",
+  "metadata": {
+    "createdFrom": "example"
+  },
+  "nodes": [
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 0,
+        "title": "Auth Service Architecture"
+      },
+      "id": "frame_auth",
+      "kind": "frame",
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "size": {
+        "height": 340,
+        "width": 780
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#475569",
+        "subtitle": "Browser / CLI",
+        "title": "User"
+      },
+      "id": "n_actor",
+      "kind": "uml.actor",
+      "parentId": "frame_auth",
+      "position": {
+        "x": 36,
+        "y": 132
+      },
+      "size": {
+        "height": 84,
+        "width": 170
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#0F766E",
+        "icon": "sqlite",
+        "subtitle": "WAL Mode",
+        "title": "SQLite Store"
+      },
+      "id": "n_db",
+      "kind": "uml.database",
+      "parentId": "frame_auth",
+      "position": {
+        "x": 556,
+        "y": 126
+      },
+      "size": {
+        "height": 96,
+        "width": 184
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#2563EB",
+        "icon": "gateway",
+        "subtitle": "Hono API / JWT",
+        "title": "API Gateway"
+      },
+      "id": "n_gateway",
+      "kind": "uml.service",
+      "parentId": "frame_auth",
+      "position": {
+        "x": 292,
+        "y": 128
+      },
+      "size": {
+        "height": 92,
+        "width": 196
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "title": "Auth Service Architecture",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  frameboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: frameboard:slice1
+    container_name: frameboard
+    restart: unless-stopped
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8787"
+      DB_PATH: "/data/frameboard.db"
+      STATIC_DIR: "/app/dist"
+    ports:
+      # Locked Q2 (2026-12-23): loopback bind by default for local use or reverse proxy / Tailscale.
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - frameboard_data:/data
+    mem_limit: 512m
+    pids_limit: 128
+
+volumes:
+  frameboard_data:

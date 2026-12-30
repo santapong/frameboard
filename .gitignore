@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-server/
+*.db
+*.db-wal
+*.db-shm
+data/
+test-results/
+playwright-report/
+.env
+.env.*
+*.log
+docs/INTERNAL_STATUS.md

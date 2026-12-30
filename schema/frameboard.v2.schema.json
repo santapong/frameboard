@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://frameboard.dev/schema/frameboard.v2.schema.json",
+  "title": "Frameboard Document (*.frameboard.json)",
+  "description": "Canonical self-hosted board document format (schemaVersion 2; version 1 auto-migrates on load).",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "viewport", "nodes", "edges"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "integer", "enum": [1, 2] },
+    "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "viewport": {
+      "type": "object",
+      "required": ["x", "y", "zoom"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "zoom": { "type": "number", "minimum": 0.1, "maximum": 4.0 }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/boardNode" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/connectorEdge" }
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "author", "text", "resolved", "createdAt"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "targetId": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "resolved": { "type": "boolean" },
+          "createdAt": { "type": "string", "minLength": 1, "maxLength": 60 }
+        }
+      }
+    },
+    "voting": {
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "maxVotesPerPerson": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "votesByVoter": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "timer": {
+      "type": "object",
+      "properties": {
+        "running": { "type": "boolean" },
+        "durationMs": { "type": "integer", "minimum": 1000, "maximum": 86400000 },
+        "remainingMs": { "type": "integer", "minimum": 0, "maximum": 86400000 },
+        "endsAt": { "type": ["string", "null"] }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "createdFrom": { "type": "string", "maxLength": 100 },
+        "migratedFromVersion": { "type": "integer" },
+        "lens": {
+          "type": "string",
+          "enum": ["engineering", "executive", "finance", "marketing", "business"]
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+        },
+        "group": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "author": { "type": "string", "maxLength": 80 }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "portId": { "type": "string", "enum": ["top", "right", "bottom", "left"] },
+    "position": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+    },
+    "size": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "infraIcon": {
+      "type": "string",
+      "description": "106-symbol library key across logos, infra, general, business, marketing, and fun categories."
+    },
+    "boardNode": {
+      "type": "object",
+      "required": ["id", "kind", "position", "size", "data"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "frame",
+            "uml.service",
+            "uml.decision",
+            "uml.database",
+            "uml.actor",
+            "card",
+            "sticky",
+            "checklist",
+            "kanban",
+            "table",
+            "doc.markdown",
+            "emoji",
+            "media",
+            "code",
+            "callout",
+            "section",
+            "timeline",
+            "html.widget",
+            "adr.card",
+            "evidence.card",
+            "er.entity",
+            "diagram.sequence",
+            "diagram.state",
+            "animation.shot"
+          ]
+        },
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "position": { "$ref": "#/$defs/position" },
+        "size": { "$ref": "#/$defs/size" },
+        "zIndex": { "type": "number" },
+        "locked": { "type": "boolean" },
+        "data": { "type": "object" }
+      }
+    },
+    "connectorEdge": {
+      "type": "object",
+      "required": ["id", "source", "sourcePort", "target", "targetPort"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "source": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sourcePort": { "$ref": "#/$defs/portId" },
+        "target": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetPort": { "$ref": "#/$defs/portId" },
+        "style": { "type": "string", "enum": ["orthogonal", "step", "curved", "straight"] },
+        "arrowStart": { "type": "string", "enum": ["none", "arrow", "open", "diamond", "filled-diamond", "dot", "er-one", "er-one-only", "er-zero-one", "er-many", "er-zero-many"] },
+        "arrowEnd": { "type": "string", "enum": ["none", "arrow", "open", "diamond", "filled-diamond", "dot", "er-one", "er-one-only", "er-zero-one", "er-many", "er-zero-many"] },
+        "strokeStyle": { "type": "string", "enum": ["solid", "dashed", "dotted"] },
+        "strokeWidth": { "type": "number", "minimum": 1, "maximum": 6 },
+        "color": { "$ref": "#/$defs/hexColor" },
+        "animated": { "type": "boolean" },
+        "label": { "type": "string", "maxLength": 200 },
+        "dashed": { "type": "boolean" }
+      }
+    }
+  }
+}

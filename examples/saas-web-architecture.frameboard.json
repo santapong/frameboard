@@ -1,0 +1,1043 @@
+{
+  "$schema": "./schema/frameboard.v2.schema.json",
+  "edges": [
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#7C3AED",
+      "dashed": true,
+      "id": "e_ai_pubsub",
+      "label": "summary",
+      "source": "n_ai_worker",
+      "sourcePort": "right",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "style": "curved",
+      "target": "n_pubsub",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "arrowStart": "arrow",
+      "color": "#475569",
+      "id": "e_auth_gw",
+      "label": "OAuth / JWKS",
+      "source": "n_auth_idp",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_apigw",
+      "targetPort": "bottom"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e_cf_gw",
+      "label": "/api/*",
+      "source": "n_cf_edge",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "straight",
+      "target": "n_apigw",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e_cf_web",
+      "label": "SSR",
+      "source": "n_cf_edge",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_web",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e_ci_tf",
+      "label": "apply",
+      "source": "n_ci",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_tf",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e_co_dec",
+      "label": "charge",
+      "source": "n_checkout",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_pay_dec",
+      "targetPort": "left"
+    },
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#7C3AED",
+      "dashed": true,
+      "id": "e_core_ai",
+      "label": "assist",
+      "source": "n_core_api",
+      "sourcePort": "bottom",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "style": "curved",
+      "target": "n_ai_worker",
+      "targetPort": "top"
+    },
+    {
+      "arrowEnd": "open",
+      "color": "#64748B",
+      "id": "e_core_gcs",
+      "label": "Signed URL",
+      "source": "n_core_api",
+      "sourcePort": "right",
+      "strokeStyle": "dotted",
+      "strokeWidth": 1.5,
+      "style": "straight",
+      "target": "n_gcs",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "e_core_pg",
+      "label": "ACID Tx",
+      "source": "n_core_api",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_pg",
+      "targetPort": "left"
+    },
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#7C3AED",
+      "dashed": true,
+      "id": "e_core_pubsub",
+      "label": "events",
+      "source": "n_core_api",
+      "sourcePort": "bottom",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "style": "curved",
+      "target": "n_pubsub",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "e_core_redis",
+      "label": "Lock / TTL",
+      "source": "n_core_api",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_redis",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "open",
+      "color": "#DC2626",
+      "dashed": true,
+      "id": "e_dec_dlq",
+      "label": "fail / timeout",
+      "source": "n_pay_dec",
+      "sourcePort": "bottom",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "style": "step",
+      "target": "n_dlq",
+      "targetPort": "top"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "e_dec_ok",
+      "label": "200 OK",
+      "source": "n_pay_dec",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_confirm",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "open",
+      "color": "#DC2626",
+      "dashed": true,
+      "id": "e_dlq_retry",
+      "label": "retry",
+      "source": "n_dlq",
+      "sourcePort": "left",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "style": "step",
+      "target": "n_checkout",
+      "targetPort": "bottom"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e_gw_core",
+      "label": "REST / gRPC",
+      "source": "n_apigw",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_core_api",
+      "targetPort": "left"
+    },
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#7C3AED",
+      "dashed": true,
+      "id": "e_ok_notify",
+      "label": "booking.paid",
+      "source": "n_confirm",
+      "sourcePort": "bottom",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "style": "curved",
+      "target": "n_notify",
+      "targetPort": "top"
+    },
+    {
+      "arrowEnd": "arrow",
+      "arrowStart": "arrow",
+      "color": "#475569",
+      "id": "e_prom_graf",
+      "label": "PromQL",
+      "source": "n_prom",
+      "sourcePort": "right",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_graf",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "open",
+      "color": "#64748B",
+      "id": "e_tf_prom",
+      "label": "provision",
+      "source": "n_tf",
+      "sourcePort": "right",
+      "strokeStyle": "dotted",
+      "strokeWidth": 1.5,
+      "style": "straight",
+      "target": "n_prom",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e_user_cf",
+      "label": "HTTPS",
+      "source": "n_user",
+      "sourcePort": "bottom",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "orthogonal",
+      "target": "n_cf_edge",
+      "targetPort": "top"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e_web_gw",
+      "label": "JSON",
+      "source": "n_web",
+      "sourcePort": "bottom",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "style": "straight",
+      "target": "n_apigw",
+      "targetPort": "top"
+    }
+  ],
+  "id": "b_bookflow_arch",
+  "metadata": {
+    "createdFrom": "template"
+  },
+  "nodes": [
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 0,
+        "title": "Full-Stack Platform Architecture — ระบบจองคิว & ชำระเงิน"
+      },
+      "id": "f_platform",
+      "kind": "frame",
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "size": {
+        "height": 670,
+        "width": 1460
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 1,
+        "title": "Checkout, Payment & Async Fulfillment"
+      },
+      "id": "f_checkout",
+      "kind": "frame",
+      "position": {
+        "x": 1580,
+        "y": 40
+      },
+      "size": {
+        "height": 670,
+        "width": 960
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 2,
+        "title": "DevOps, Observability & Launch Roadmap"
+      },
+      "id": "f_ops",
+      "kind": "frame",
+      "position": {
+        "x": 40,
+        "y": 780
+      },
+      "size": {
+        "height": 490,
+        "width": 1460
+      }
+    },
+    {
+      "data": {
+        "body": "Store unique payment_intent_id + outbox event inside the same PostgreSQL transaction before publishing to Pub/Sub so retries never double-book a slot.",
+        "title": "ADR-001: Idempotent Webhooks & Outbox",
+        "tone": "note"
+      },
+      "id": "n_adr_webhook",
+      "kind": "callout",
+      "parentId": "f_checkout",
+      "position": {
+        "x": 40,
+        "y": 444
+      },
+      "size": {
+        "height": 162,
+        "width": 420
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#2563EB",
+        "icon": "logo-gcp",
+        "provider": "gcp",
+        "serviceCategory": "Compute",
+        "serviceKey": "gcp:cloud-run",
+        "serviceLabel": "Cloud Run",
+        "subtitle": "PromptPay / Card Intent",
+        "title": "Checkout API"
+      },
+      "id": "n_checkout",
+      "kind": "uml.service",
+      "parentId": "f_checkout",
+      "position": {
+        "x": 40,
+        "y": 120
+      },
+      "size": {
+        "height": 90,
+        "width": 215
+      }
+    },
+    {
+      "data": {
+        "code": "{\n  \"event\": \"booking.paid\",\n  \"bookingId\": \"bk_9f2a1c\",\n  \"amountThb\": 1490,\n  \"idempotencyKey\": \"pi_3Qx8Abc\"\n}",
+        "language": "json",
+        "title": "Event Contract (booking.paid)"
+      },
+      "id": "n_code_evt",
+      "kind": "code",
+      "parentId": "f_checkout",
+      "position": {
+        "x": 500,
+        "y": 444
+      },
+      "size": {
+        "height": 176,
+        "width": 416
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#059669",
+        "icon": "logo-gcp",
+        "provider": "gcp",
+        "serviceCategory": "Compute",
+        "serviceKey": "gcp:cloud-run",
+        "serviceLabel": "Cloud Run",
+        "subtitle": "Idempotent Worker",
+        "title": "Confirm & Issue Ticket"
+      },
+      "id": "n_confirm",
+      "kind": "uml.service",
+      "parentId": "f_checkout",
+      "position": {
+        "x": 595,
+        "y": 112
+      },
+      "size": {
+        "height": 92,
+        "width": 250
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#DC2626",
+        "icon": "logo-rabbitmq",
+        "provider": "gcp",
+        "serviceCategory": "Messaging",
+        "serviceKey": "gcp:cloud-tasks",
+        "serviceLabel": "Cloud Tasks",
+        "subtitle": "Exp Backoff ×5",
+        "title": "Retry Queue / DLQ"
+      },
+      "id": "n_dlq",
+      "kind": "uml.service",
+      "parentId": "f_checkout",
+      "position": {
+        "x": 305,
+        "y": 294
+      },
+      "size": {
+        "height": 88,
+        "width": 230
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#7C3AED",
+        "icon": "logo-node",
+        "subtitle": "Email · LINE Push",
+        "title": "Notify Service"
+      },
+      "id": "n_notify",
+      "kind": "uml.service",
+      "parentId": "f_checkout",
+      "position": {
+        "x": 595,
+        "y": 292
+      },
+      "size": {
+        "height": 90,
+        "width": 250
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#D97706",
+        "subtitle": "Webhook Verify",
+        "title": "Payment Paid?"
+      },
+      "id": "n_pay_dec",
+      "kind": "uml.decision",
+      "parentId": "f_checkout",
+      "position": {
+        "x": 325,
+        "y": 104
+      },
+      "size": {
+        "height": 122,
+        "width": 190
+      }
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "done": true,
+            "id": "c1",
+            "text": "WAF rules & rate limit enabled"
+          },
+          {
+            "done": true,
+            "id": "c2",
+            "text": "Idempotent webhook tests green"
+          },
+          {
+            "done": false,
+            "id": "c3",
+            "text": "Automated DB backup & restore drill"
+          },
+          {
+            "done": false,
+            "id": "c4",
+            "text": "Load test 500 concurrent checkouts"
+          }
+        ],
+        "title": "Production Launch Gate"
+      },
+      "id": "n_checklist",
+      "kind": "checklist",
+      "parentId": "f_ops",
+      "position": {
+        "x": 990,
+        "y": 78
+      },
+      "size": {
+        "height": 196,
+        "width": 430
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#181717",
+        "icon": "logo-github",
+        "subtitle": "Lint · Test · Scan · Build",
+        "title": "GitHub Actions"
+      },
+      "id": "n_ci",
+      "kind": "uml.service",
+      "parentId": "f_ops",
+      "position": {
+        "x": 40,
+        "y": 126
+      },
+      "size": {
+        "height": 90,
+        "width": 205
+      }
+    },
+    {
+      "data": {
+        "headers": [
+          "Layer",
+          "Tier",
+          "Est. / mo"
+        ],
+        "rows": [
+          [
+            "Cloudflare",
+            "Pro + Workers",
+            "$25"
+          ],
+          [
+            "Cloud Run + SQL",
+            "Scale-to-0 + db-f1",
+            "$45–90"
+          ],
+          [
+            "Redis + GCS",
+            "Basic 1GB + 50GB",
+            "$35"
+          ]
+        ],
+        "title": "Estimated Monthly Cost (MVP)"
+      },
+      "id": "n_cost",
+      "kind": "table",
+      "parentId": "f_ops",
+      "position": {
+        "x": 990,
+        "y": 300
+      },
+      "size": {
+        "height": 156,
+        "width": 430
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#F46800",
+        "icon": "logo-grafana",
+        "subtitle": "Dashboards · Errors",
+        "title": "Grafana + Sentry"
+      },
+      "id": "n_graf",
+      "kind": "uml.service",
+      "parentId": "f_ops",
+      "position": {
+        "x": 746,
+        "y": 132
+      },
+      "size": {
+        "height": 84,
+        "width": 184
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#E6522C",
+        "icon": "logo-prometheus",
+        "subtitle": "Scrape /metrics",
+        "title": "Prometheus"
+      },
+      "id": "n_prom",
+      "kind": "uml.service",
+      "parentId": "f_ops",
+      "position": {
+        "x": 544,
+        "y": 132
+      },
+      "size": {
+        "height": 84,
+        "width": 184
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#7B42BC",
+        "icon": "logo-terraform",
+        "subtitle": "Cloud Run · SQL · IAM",
+        "title": "Terraform IaC"
+      },
+      "id": "n_tf",
+      "kind": "uml.service",
+      "parentId": "f_ops",
+      "position": {
+        "x": 280,
+        "y": 126
+      },
+      "size": {
+        "height": 90,
+        "width": 205
+      }
+    },
+    {
+      "data": {
+        "milestones": [
+          {
+            "date": "W1–W2",
+            "id": "m1",
+            "status": "done",
+            "title": "Edge & Auth"
+          },
+          {
+            "date": "W3–W4",
+            "id": "m2",
+            "status": "active",
+            "title": "Booking Core + DB"
+          },
+          {
+            "date": "W5–W6",
+            "id": "m3",
+            "status": "planned",
+            "title": "Payments + Notify"
+          },
+          {
+            "date": "W7–W8",
+            "id": "m4",
+            "status": "planned",
+            "title": "Beta & Launch"
+          }
+        ],
+        "title": "8-Week Rollout Roadmap"
+      },
+      "id": "n_timeline",
+      "kind": "timeline",
+      "parentId": "f_ops",
+      "position": {
+        "x": 40,
+        "y": 300
+      },
+      "size": {
+        "height": 156,
+        "width": 912
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#FCD34D",
+        "dashed": true,
+        "icon": "logo-grafana",
+        "items": [
+          "Metrics",
+          "Structured Logs",
+          "OTel Traces",
+          "Alerts"
+        ],
+        "label": "Observability Stack",
+        "provider": "k8s",
+        "subtitle": "SLO: p95 < 250ms · 99.9%",
+        "tint": "#FFFBEB"
+      },
+      "id": "z_obs",
+      "kind": "section",
+      "parentId": "f_ops",
+      "position": {
+        "x": 520,
+        "y": 78
+      },
+      "size": {
+        "height": 194,
+        "width": 432
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#10A37F",
+        "icon": "logo-openai",
+        "provider": "gcp",
+        "serviceCategory": "AI / ML",
+        "serviceKey": "gcp:vertex-ai",
+        "serviceLabel": "Vertex AI",
+        "subtitle": "FAQ & Slot Assist · Async",
+        "title": "AI Concierge Worker"
+      },
+      "id": "n_ai_worker",
+      "kind": "uml.service",
+      "parentId": "f_platform",
+      "position": {
+        "x": 706,
+        "y": 382
+      },
+      "size": {
+        "height": 96,
+        "width": 252
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#1A73E8",
+        "icon": "logo-gcp",
+        "provider": "gcp",
+        "serviceCategory": "Network",
+        "serviceKey": "gcp:api-gateway",
+        "serviceLabel": "API Gateway",
+        "subtitle": "REST / GraphQL · AuthZ",
+        "title": "Core API Gateway"
+      },
+      "id": "n_apigw",
+      "kind": "uml.service",
+      "parentId": "f_platform",
+      "position": {
+        "x": 398,
+        "y": 312
+      },
+      "size": {
+        "height": 92,
+        "width": 242
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#334155",
+        "icon": "logo-tailscale",
+        "subtitle": "Google · LINE Login · JWKS",
+        "title": "OAuth / SSO IdP"
+      },
+      "id": "n_auth_idp",
+      "kind": "uml.service",
+      "parentId": "f_platform",
+      "position": {
+        "x": 62,
+        "y": 462
+      },
+      "size": {
+        "height": 88,
+        "width": 220
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#EA580C",
+        "icon": "logo-cloudflare",
+        "provider": "cloudflare",
+        "serviceCategory": "Compute",
+        "serviceKey": "cloudflare:workers",
+        "serviceLabel": "Workers",
+        "subtitle": "Workers · WAF · Cache",
+        "title": "Edge Router & CDN"
+      },
+      "id": "n_cf_edge",
+      "kind": "uml.service",
+      "parentId": "f_platform",
+      "position": {
+        "x": 62,
+        "y": 312
+      },
+      "size": {
+        "height": 92,
+        "width": 220
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#1A73E8",
+        "icon": "logo-node",
+        "provider": "gcp",
+        "serviceCategory": "Compute",
+        "serviceKey": "gcp:cloud-run",
+        "serviceLabel": "Cloud Run",
+        "subtitle": "Cloud Run · Auto-scale 0–50",
+        "title": "Booking & Order API"
+      },
+      "id": "n_core_api",
+      "kind": "uml.service",
+      "parentId": "f_platform",
+      "position": {
+        "x": 706,
+        "y": 214
+      },
+      "size": {
+        "height": 96,
+        "width": 252
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#059669",
+        "icon": "logo-gcp",
+        "provider": "gcp",
+        "serviceCategory": "Storage",
+        "serviceKey": "gcp:cloud-storage",
+        "serviceLabel": "Cloud Storage",
+        "subtitle": "Cloud Storage · Signed URLs",
+        "title": "Media & Receipts"
+      },
+      "id": "n_gcs",
+      "kind": "uml.database",
+      "parentId": "f_platform",
+      "position": {
+        "x": 1086,
+        "y": 376
+      },
+      "size": {
+        "height": 84,
+        "width": 296
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#336791",
+        "icon": "logo-postgres",
+        "provider": "gcp",
+        "serviceCategory": "Database",
+        "serviceKey": "gcp:cloud-sql",
+        "serviceLabel": "Cloud SQL",
+        "subtitle": "Cloud SQL · PostgreSQL 16",
+        "title": "Primary Database"
+      },
+      "id": "n_pg",
+      "kind": "uml.database",
+      "parentId": "f_platform",
+      "position": {
+        "x": 1086,
+        "y": 152
+      },
+      "size": {
+        "height": 90,
+        "width": 296
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#7C3AED",
+        "icon": "logo-kafka",
+        "provider": "gcp",
+        "serviceCategory": "Messaging",
+        "serviceKey": "gcp:pubsub",
+        "serviceLabel": "Pub/Sub",
+        "subtitle": "Pub/Sub · booking.paid",
+        "title": "Domain Event Bus"
+      },
+      "id": "n_pubsub",
+      "kind": "uml.service",
+      "parentId": "f_platform",
+      "position": {
+        "x": 1086,
+        "y": 484
+      },
+      "size": {
+        "height": 86,
+        "width": 296
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#DC382D",
+        "icon": "logo-redis",
+        "provider": "gcp",
+        "serviceCategory": "Database",
+        "serviceKey": "gcp:memorystore",
+        "serviceLabel": "Memorystore",
+        "subtitle": "Memorystore · Redis 7",
+        "title": "Session & Slot Lock"
+      },
+      "id": "n_redis",
+      "kind": "uml.database",
+      "parentId": "f_platform",
+      "position": {
+        "x": 1086,
+        "y": 266
+      },
+      "size": {
+        "height": 86,
+        "width": 296
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#475569",
+        "subtitle": "Web · Mobile · LINE LIFF",
+        "title": "Customer / ลูกค้า"
+      },
+      "id": "n_user",
+      "kind": "uml.actor",
+      "parentId": "f_platform",
+      "position": {
+        "x": 62,
+        "y": 162
+      },
+      "size": {
+        "height": 88,
+        "width": 220
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#111827",
+        "icon": "logo-react",
+        "provider": "gcp",
+        "serviceCategory": "Compute",
+        "serviceKey": "gcp:cloud-run",
+        "serviceLabel": "Cloud Run",
+        "subtitle": "SSR · Booking UI · Admin",
+        "title": "Next.js Web App"
+      },
+      "id": "n_web",
+      "kind": "uml.service",
+      "parentId": "f_platform",
+      "position": {
+        "x": 398,
+        "y": 162
+      },
+      "size": {
+        "height": 92,
+        "width": 242
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#6EE7B7",
+        "dashed": true,
+        "icon": "logo-postgres",
+        "items": [
+          "PostgreSQL 16",
+          "Redis 7",
+          "GCS",
+          "Pub/Sub"
+        ],
+        "label": "Managed Data & Events",
+        "provider": "gcp",
+        "subtitle": "Multi-AZ · Daily Backup",
+        "tint": "#ECFDF5"
+      },
+      "id": "z_data",
+      "kind": "section",
+      "parentId": "f_platform",
+      "position": {
+        "x": 1044,
+        "y": 74
+      },
+      "size": {
+        "height": 560,
+        "width": 380
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#FDBA74",
+        "dashed": true,
+        "icon": "logo-cloudflare",
+        "items": [
+          "DDoS Shield",
+          "Rate Limit",
+          "TLS 1.3"
+        ],
+        "label": "Edge & Security",
+        "provider": "cloudflare",
+        "subtitle": "Global Anycast · WAF · DNS",
+        "tint": "#FFF7ED"
+      },
+      "id": "z_edge",
+      "kind": "section",
+      "parentId": "f_platform",
+      "position": {
+        "x": 32,
+        "y": 74
+      },
+      "size": {
+        "height": 560,
+        "width": 280
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#93C5FD",
+        "dashed": true,
+        "icon": "logo-gcp",
+        "items": [
+          "Web SSR",
+          "API Gateway",
+          "Booking Core",
+          "Payment API",
+          "AI Worker"
+        ],
+        "label": "Private VPC · Compute Cluster",
+        "provider": "gcp",
+        "subtitle": "asia-southeast1 · 10.0.1.0/24",
+        "tint": "#EFF6FF"
+      },
+      "id": "z_vpc",
+      "kind": "section",
+      "parentId": "f_platform",
+      "position": {
+        "x": 368,
+        "y": 74
+      },
+      "size": {
+        "height": 560,
+        "width": 620
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "title": "BookFlow — Full-Stack Web Architecture",
+  "viewport": {
+    "x": 20,
+    "y": 20,
+    "zoom": 0.62
+  }
+}

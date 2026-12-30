@@ -1,0 +1,878 @@
+{
+  "$schema": "./schema/frameboard.v2.schema.json",
+  "edges": [
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e1",
+      "label": "OAuth / UI",
+      "source": "a_human",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "s_auth",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e10",
+      "label": "check",
+      "source": "c_gha",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "c_scan",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#059669",
+      "id": "e11",
+      "label": "pass",
+      "source": "c_scan",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "c_deploy",
+      "targetPort": "left"
+    },
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#7C3AED",
+      "dashed": true,
+      "id": "e12",
+      "label": "ship JSON",
+      "source": "l_pino",
+      "sourcePort": "right",
+      "strokeStyle": "dashed",
+      "style": "curved",
+      "target": "l_loki",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "open",
+      "color": "#64748B",
+      "id": "e13",
+      "label": "alert rules",
+      "source": "l_loki",
+      "sourcePort": "right",
+      "strokeStyle": "dotted",
+      "style": "orthogonal",
+      "target": "l_prom",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e14",
+      "source": "t_1",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "t_2",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#7C3AED",
+      "id": "e15",
+      "source": "t_2",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "t_3",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "e16",
+      "label": "Approve",
+      "source": "t_3",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "t_4",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "e17",
+      "label": "Sync PR",
+      "source": "t_4",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "t_5",
+      "targetPort": "left"
+    },
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#0891B2",
+      "dashed": true,
+      "id": "e2",
+      "label": "6Hz cursor",
+      "source": "a_browser",
+      "sourcePort": "right",
+      "strokeStyle": "dashed",
+      "style": "curved",
+      "target": "s_pres",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#7C3AED",
+      "id": "e3",
+      "label": "Bearer PAT",
+      "source": "a_mcp",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "s_board",
+      "targetPort": "left"
+    },
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#7C3AED",
+      "dashed": true,
+      "id": "e4",
+      "label": "focus beacon",
+      "source": "a_mcp",
+      "sourcePort": "right",
+      "strokeStyle": "dashed",
+      "style": "curved",
+      "target": "s_pres",
+      "targetPort": "bottom"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#64748B",
+      "id": "e5",
+      "label": "token",
+      "source": "s_auth",
+      "sourcePort": "right",
+      "strokeStyle": "dotted",
+      "style": "straight",
+      "target": "s_gh",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "e6",
+      "label": "WAL Tx",
+      "source": "s_board",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "d_sqlite",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "e7",
+      "label": "SHA-256 blob",
+      "source": "s_media",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "d_sqlite",
+      "targetPort": "bottom"
+    },
+    {
+      "arrowEnd": "arrow",
+      "arrowStart": "arrow",
+      "color": "#475569",
+      "id": "e8",
+      "label": "Octokit API",
+      "source": "s_gh",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "d_gh",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "open",
+      "color": "#64748B",
+      "id": "e9",
+      "label": "audit JSON",
+      "source": "s_board",
+      "sourcePort": "bottom",
+      "strokeStyle": "dotted",
+      "style": "straight",
+      "target": "d_obs",
+      "targetPort": "left"
+    }
+  ],
+  "id": "b_fb_software_arch",
+  "metadata": {
+    "createdFrom": "template"
+  },
+  "nodes": [
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 0,
+        "title": "Core Platform: Auth, Agent Presence & GitHub Sync"
+      },
+      "id": "f_core",
+      "kind": "frame",
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "size": {
+        "height": 640,
+        "width": 1460
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 1,
+        "title": "CI/CD Pipeline, Security & Log Management"
+      },
+      "id": "f_cicd",
+      "kind": "frame",
+      "position": {
+        "x": 1580,
+        "y": 40
+      },
+      "size": {
+        "height": 640,
+        "width": 960
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 2,
+        "title": "User Journey & Idempotent Transaction Flow"
+      },
+      "id": "f_tx",
+      "kind": "frame",
+      "position": {
+        "x": 40,
+        "y": 740
+      },
+      "size": {
+        "height": 420,
+        "width": 1460
+      }
+    },
+    {
+      "data": {
+        "body": "Hono streamSSE reuses HTTP, auto-reconnects, needs zero extra dependencies, and matches MCP focus beacons + 6 Hz browser-use cursors.",
+        "title": "ADR: SSE over WebSockets (Slice 3B)",
+        "tone": "info"
+      },
+      "id": "c_adr",
+      "kind": "callout",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 40,
+        "y": 472
+      },
+      "size": {
+        "height": 132,
+        "width": 420
+      }
+    },
+    {
+      "data": {
+        "code": "{\"level\":30,\"service\":\"frameboard\",\"reqId\":\"a9f1\",\"event\":\"github.push\",\"token\":\"[REDACTED]\"}",
+        "language": "json",
+        "title": "Redacted Pino Audit Event"
+      },
+      "id": "c_code",
+      "kind": "code",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 492,
+        "y": 472
+      },
+      "size": {
+        "height": 132,
+        "width": 408
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#2496ED",
+        "icon": "logo-docker",
+        "subtitle": "Docker · Healthz · Rollback",
+        "title": "Container / Node Deploy"
+      },
+      "id": "c_deploy",
+      "kind": "uml.service",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 640,
+        "y": 112
+      },
+      "size": {
+        "height": 88,
+        "width": 260
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#181717",
+        "icon": "logo-github",
+        "subtitle": "typecheck · test · validate",
+        "title": "GitHub Actions CI"
+      },
+      "id": "c_gha",
+      "kind": "uml.service",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 40,
+        "y": 112
+      },
+      "size": {
+        "height": 88,
+        "width": 220
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#DC2626",
+        "icon": "shield",
+        "subtitle": "npm audit · CodeQL · Trivy",
+        "title": "Security Gates"
+      },
+      "id": "c_scan",
+      "kind": "uml.service",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 330,
+        "y": 112
+      },
+      "size": {
+        "height": 88,
+        "width": 230
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#F46800",
+        "icon": "logo-grafana",
+        "subtitle": "Retention 30d · Trace ID",
+        "title": "Loki + OTel Collector"
+      },
+      "id": "l_loki",
+      "kind": "uml.service",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 360,
+        "y": 300
+      },
+      "size": {
+        "height": 82,
+        "width": 210
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#059669",
+        "icon": "logo-node",
+        "subtitle": "Redacts auth/cookie/PAT",
+        "title": "Pino Logger (MIT)"
+      },
+      "id": "l_pino",
+      "kind": "uml.service",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 64,
+        "y": 300
+      },
+      "size": {
+        "height": 82,
+        "width": 210
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#E6522C",
+        "icon": "logo-prometheus",
+        "subtitle": "5xx > 1% · Sync Fails",
+        "title": "Prometheus + Alerts"
+      },
+      "id": "l_prom",
+      "kind": "uml.service",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 660,
+        "y": 300
+      },
+      "size": {
+        "height": 82,
+        "width": 210
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#FCD34D",
+        "dashed": true,
+        "items": [
+          "Pino stdout",
+          "X-Request-Id",
+          "Grafana Loki",
+          "Prometheus /metrics",
+          "Audit Table"
+        ],
+        "label": "Observability & Audit Pipeline",
+        "subtitle": "Structured JSON + Redaction -> Dashboards & Alerts",
+        "tint": "#FFFBEB"
+      },
+      "id": "z_logs",
+      "kind": "section",
+      "parentId": "f_cicd",
+      "position": {
+        "x": 40,
+        "y": 244
+      },
+      "size": {
+        "height": 196,
+        "width": 860
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#0891B2",
+        "icon": "globe",
+        "subtitle": "?agent=qa-bot · Live Cursor",
+        "title": "Browser-Use Agent"
+      },
+      "id": "a_browser",
+      "kind": "uml.actor",
+      "parentId": "f_core",
+      "position": {
+        "x": 60,
+        "y": 280
+      },
+      "size": {
+        "height": 86,
+        "width": 230
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#2563EB",
+        "subtitle": "OAuth Session · Cursor",
+        "title": "Human Architect"
+      },
+      "id": "a_human",
+      "kind": "uml.actor",
+      "parentId": "f_core",
+      "position": {
+        "x": 60,
+        "y": 150
+      },
+      "size": {
+        "height": 86,
+        "width": 230
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#7C3AED",
+        "icon": "logo-anthropic",
+        "subtitle": "Bearer fb_pat_ · Focus Ring",
+        "title": "MCP Agent (codex)"
+      },
+      "id": "a_mcp",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 60,
+        "y": 410
+      },
+      "size": {
+        "height": 90,
+        "width": 230
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#181717",
+        "icon": "logo-github",
+        "subtitle": "frameboard/<slug>-v<N> PRs",
+        "title": "GitHub Public / Private"
+      },
+      "id": "d_gh",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 1086,
+        "y": 294
+      },
+      "size": {
+        "height": 92,
+        "width": 306
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#F46800",
+        "icon": "logo-grafana",
+        "subtitle": "Redacted tokens · reqId",
+        "title": "Pino JSON -> Loki / OTel"
+      },
+      "id": "d_obs",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 1086,
+        "y": 432
+      },
+      "size": {
+        "height": 90,
+        "width": 306
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#003B57",
+        "icon": "logo-sqlite",
+        "subtitle": "boards, revisions, tokens, audit",
+        "title": "SQLite (node:sqlite)"
+      },
+      "id": "d_sqlite",
+      "kind": "uml.database",
+      "parentId": "f_core",
+      "position": {
+        "x": 1086,
+        "y": 154
+      },
+      "size": {
+        "height": 94,
+        "width": 306
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#1D4ED8",
+        "icon": "shield",
+        "subtitle": "GitHub/Google OAuth · RBAC",
+        "title": "Better Auth + PATs"
+      },
+      "id": "s_auth",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 404,
+        "y": 150
+      },
+      "size": {
+        "height": 90,
+        "width": 255
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#059669",
+        "icon": "logo-ts",
+        "subtitle": "Proposals · Byte-Cap Undo",
+        "title": "Board Engine + Zod"
+      },
+      "id": "s_board",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 706,
+        "y": 284
+      },
+      "size": {
+        "height": 90,
+        "width": 255
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#181717",
+        "icon": "logo-github",
+        "subtitle": "Branch + Atomic Commit + PR",
+        "title": "GitHub Sync (@octokit)"
+      },
+      "id": "s_gh",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 706,
+        "y": 150
+      },
+      "size": {
+        "height": 90,
+        "width": 255
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#D97706",
+        "icon": "cloud",
+        "subtitle": "SHA-256 Dedup · No SVG",
+        "title": "Media Blob Endpoint"
+      },
+      "id": "s_media",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 554,
+        "y": 422
+      },
+      "size": {
+        "height": 86,
+        "width": 260
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#7C3AED",
+        "icon": "activity",
+        "subtitle": "15s TTL RAM · 100 peers max",
+        "title": "PresenceHub (SSE)"
+      },
+      "id": "s_pres",
+      "kind": "uml.service",
+      "parentId": "f_core",
+      "position": {
+        "x": 404,
+        "y": 284
+      },
+      "size": {
+        "height": 90,
+        "width": 255
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#94A3B8",
+        "dashed": true,
+        "items": [
+          "Human UI",
+          "Browser-Use Bot",
+          "MCP Agent"
+        ],
+        "label": "Users & AI Agents",
+        "subtitle": "Named sessions & scoped tokens",
+        "tint": "#F1F5F9"
+      },
+      "id": "z_actors",
+      "kind": "section",
+      "parentId": "f_core",
+      "position": {
+        "x": 30,
+        "y": 74
+      },
+      "size": {
+        "height": 530,
+        "width": 290
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#93C5FD",
+        "dashed": true,
+        "icon": "logo-node",
+        "items": [
+          "Better Auth",
+          "PresenceHub SSE",
+          "Octokit Sync",
+          "Media Dedup"
+        ],
+        "label": "Hono API Server (Node 24 · TS)",
+        "provider": "cloudflare",
+        "subtitle": "ETag · Stream Static · Redacted Logs",
+        "tint": "#EFF6FF"
+      },
+      "id": "z_api",
+      "kind": "section",
+      "parentId": "f_core",
+      "position": {
+        "x": 374,
+        "y": 74
+      },
+      "size": {
+        "height": 530,
+        "width": 620
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#6EE7B7",
+        "dashed": true,
+        "icon": "logo-sqlite",
+        "items": [
+          "SQLite",
+          "media_blobs",
+          "audit_logs",
+          "GitHub Repos"
+        ],
+        "label": "Data & External Remotes",
+        "provider": "gcp",
+        "subtitle": "WAL Mode · AES-256-GCM",
+        "tint": "#ECFDF5"
+      },
+      "id": "z_store",
+      "kind": "section",
+      "parentId": "f_core",
+      "position": {
+        "x": 1050,
+        "y": 74
+      },
+      "size": {
+        "height": 530,
+        "width": 378
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#2563EB",
+        "icon": "key",
+        "subtitle": "PKCE or fb_pat_ hash",
+        "title": "1. OAuth / Token"
+      },
+      "id": "t_1",
+      "kind": "uml.service",
+      "parentId": "f_tx",
+      "position": {
+        "x": 40,
+        "y": 120
+      },
+      "size": {
+        "height": 84,
+        "width": 210
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#7C3AED",
+        "icon": "logo-anthropic",
+        "subtitle": "dry_run -> pending row",
+        "title": "2. MCP Propose"
+      },
+      "id": "t_2",
+      "kind": "uml.service",
+      "parentId": "f_tx",
+      "position": {
+        "x": 310,
+        "y": 120
+      },
+      "size": {
+        "height": 84,
+        "width": 210
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#D97706",
+        "subtitle": "expectedVersion",
+        "title": "Human Apply?"
+      },
+      "id": "t_3",
+      "kind": "uml.decision",
+      "parentId": "f_tx",
+      "position": {
+        "x": 580,
+        "y": 102
+      },
+      "size": {
+        "height": 120,
+        "width": 185
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#059669",
+        "icon": "logo-sqlite",
+        "subtitle": "pre-apply snap -> v+1",
+        "title": "4. BEGIN IMMEDIATE"
+      },
+      "id": "t_4",
+      "kind": "uml.service",
+      "parentId": "f_tx",
+      "position": {
+        "x": 830,
+        "y": 120
+      },
+      "size": {
+        "height": 84,
+        "width": 230
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#181717",
+        "icon": "logo-github",
+        "subtitle": "sync_jobs(key) -> Branch/PR",
+        "title": "5. GitHub Sync (Idem)"
+      },
+      "id": "t_5",
+      "kind": "uml.service",
+      "parentId": "f_tx",
+      "position": {
+        "x": 1130,
+        "y": 120
+      },
+      "size": {
+        "height": 84,
+        "width": 270
+      }
+    },
+    {
+      "data": {
+        "headers": [
+          "Operation",
+          "Atomic Guard",
+          "On Conflict / Retry",
+          "Audit Event"
+        ],
+        "rows": [
+          [
+            "Save / Apply Proposal",
+            "SQLite BEGIN IMMEDIATE + expectedVersion",
+            "409 VERSION_CONFLICT (keeps local draft)",
+            "proposal.applied"
+          ],
+          [
+            "GitHub Sync",
+            "sync_jobs UNIQUE(board_id, idempotency_key)",
+            "Deduplicates retry; never force-pushes main",
+            "github.push / github.failed"
+          ],
+          [
+            "Agent Token Auth",
+            "SHA-256 lookup + scope check",
+            "401 revoked / 403 FORBIDDEN_SCOPE",
+            "token.created / token.revoked"
+          ]
+        ],
+        "title": "Transaction & Failure Guarantees"
+      },
+      "id": "t_tbl",
+      "kind": "table",
+      "parentId": "f_tx",
+      "position": {
+        "x": 40,
+        "y": 248
+      },
+      "size": {
+        "height": 136,
+        "width": 1360
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "title": "Frameboard v0.4 — Software Architecture (6A)",
+  "viewport": {
+    "x": 20,
+    "y": 20,
+    "zoom": 0.6
+  }
+}

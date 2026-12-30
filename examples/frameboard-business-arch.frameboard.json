@@ -1,0 +1,584 @@
+{
+  "$schema": "./schema/frameboard.v2.schema.json",
+  "edges": [
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "be1",
+      "label": "clone / docker",
+      "source": "bn_oss",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "bn_local",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#2563EB",
+      "id": "be2",
+      "label": "try online",
+      "source": "bn_content",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "bn_cloud_free",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#059669",
+      "id": "be3",
+      "label": "private sync",
+      "source": "bn_local",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "bn_pro",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "arrow",
+      "color": "#059669",
+      "id": "be4",
+      "label": "add team/bots",
+      "source": "bn_cloud_free",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "bn_team",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "be5",
+      "label": "checkout",
+      "source": "bn_pro",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "bn_pay",
+      "targetPort": "left"
+    },
+    {
+      "arrowEnd": "filled-diamond",
+      "color": "#059669",
+      "id": "be6",
+      "label": "seats",
+      "source": "bn_team",
+      "sourcePort": "right",
+      "style": "orthogonal",
+      "target": "bn_pay",
+      "targetPort": "left"
+    },
+    {
+      "animated": true,
+      "arrowEnd": "arrow",
+      "arrowStart": "dot",
+      "color": "#7C3AED",
+      "dashed": true,
+      "id": "be7",
+      "label": "MRR / churn",
+      "source": "bn_pay",
+      "sourcePort": "bottom",
+      "strokeStyle": "dashed",
+      "style": "curved",
+      "target": "bn_metrics",
+      "targetPort": "top"
+    },
+    {
+      "arrowEnd": "open",
+      "color": "#64748B",
+      "id": "be8",
+      "label": "improve OSS",
+      "source": "bn_metrics",
+      "sourcePort": "top",
+      "strokeStyle": "dotted",
+      "style": "curved",
+      "target": "bn_oss",
+      "targetPort": "top"
+    }
+  ],
+  "id": "b_fb_business_arch",
+  "metadata": {
+    "createdFrom": "template"
+  },
+  "nodes": [
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 0,
+        "title": "Open-Core Funnel: Acquisition → Activation → Revenue → Retention"
+      },
+      "id": "bf_model",
+      "kind": "frame",
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "size": {
+        "height": 610,
+        "width": 1460
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#CBD5E1",
+        "clipContent": true,
+        "fill": "#FFFFFF",
+        "order": 1,
+        "title": "Customer Journey, Payment Transaction & PDLC Validation"
+      },
+      "id": "bf_tx",
+      "kind": "frame",
+      "position": {
+        "x": 40,
+        "y": 720
+      },
+      "size": {
+        "height": 420,
+        "width": 1460
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#0891B2",
+        "icon": "globe",
+        "subtitle": "1 Workspace · 3 Boards",
+        "title": "Managed Free Tier"
+      },
+      "id": "bn_cloud_free",
+      "kind": "uml.service",
+      "parentId": "bf_model",
+      "position": {
+        "x": 422,
+        "y": 296
+      },
+      "size": {
+        "height": 92,
+        "width": 250
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#EA580C",
+        "icon": "sparkles",
+        "subtitle": "Thai/EN Demos · Astrolab",
+        "title": "Tutorials & AI Skill"
+      },
+      "id": "bn_content",
+      "kind": "uml.service",
+      "parentId": "bf_model",
+      "position": {
+        "x": 60,
+        "y": 296
+      },
+      "size": {
+        "height": 92,
+        "width": 250
+      }
+    },
+    {
+      "data": {
+        "body": "Dedicated VPC, SAML/SCIM, SLA, custom retention & support.",
+        "status": "note",
+        "tag": "future",
+        "title": "Enterprise (Custom*)"
+      },
+      "id": "bn_ent",
+      "kind": "card",
+      "parentId": "bf_model",
+      "position": {
+        "x": 784,
+        "y": 416
+      },
+      "size": {
+        "height": 102,
+        "width": 260
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#2563EB",
+        "icon": "logo-docker",
+        "subtitle": "Docker/Node · Zero Login",
+        "title": "Free Local Self-Host"
+      },
+      "id": "bn_local",
+      "kind": "uml.service",
+      "parentId": "bf_model",
+      "position": {
+        "x": 422,
+        "y": 156
+      },
+      "size": {
+        "height": 92,
+        "width": 250
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#7C3AED",
+        "icon": "bar-chart",
+        "subtitle": "WAU · Syncs · Apply Rate",
+        "title": "Privacy-Safe Analytics"
+      },
+      "id": "bn_metrics",
+      "kind": "uml.service",
+      "parentId": "bf_model",
+      "position": {
+        "x": 1152,
+        "y": 296
+      },
+      "size": {
+        "height": 92,
+        "width": 252
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#181717",
+        "icon": "logo-github",
+        "subtitle": "Docs · Examples · CI",
+        "title": "GitHub MIT Open Source"
+      },
+      "id": "bn_oss",
+      "kind": "uml.service",
+      "parentId": "bf_model",
+      "position": {
+        "x": 60,
+        "y": 156
+      },
+      "size": {
+        "height": 92,
+        "width": 250
+      }
+    },
+    {
+      "data": {
+        "accentColor": "#059669",
+        "icon": "credit-card",
+        "subtitle": "Stripe / PromptPay Webhook",
+        "title": "Payment & Billing"
+      },
+      "id": "bn_pay",
+      "kind": "uml.service",
+      "parentId": "bf_model",
+      "position": {
+        "x": 1152,
+        "y": 156
+      },
+      "size": {
+        "height": 92,
+        "width": 252
+      }
+    },
+    {
+      "data": {
+        "body": "Private GitHub PR Sync, unlimited boards & history snapshots.",
+        "status": "todo",
+        "tag": "hypothesis",
+        "title": "Pro ($12 / seat / mo*)"
+      },
+      "id": "bn_pro",
+      "kind": "card",
+      "parentId": "bf_model",
+      "position": {
+        "x": 784,
+        "y": 146
+      },
+      "size": {
+        "height": 112,
+        "width": 260
+      }
+    },
+    {
+      "data": {
+        "body": "Tier prices are PDLC hypotheses; validate with 5–10 design partners first.",
+        "title": "*Pricing Note",
+        "tone": "warning"
+      },
+      "id": "bn_sup",
+      "kind": "callout",
+      "parentId": "bf_model",
+      "position": {
+        "x": 1152,
+        "y": 422
+      },
+      "size": {
+        "height": 104,
+        "width": 252
+      }
+    },
+    {
+      "data": {
+        "body": "OAuth SSO, Agent Presence, Scoped PATs, RBAC & Audit Logs.",
+        "status": "todo",
+        "tag": "hypothesis",
+        "title": "Team ($24 / seat / mo*)"
+      },
+      "id": "bn_team",
+      "kind": "card",
+      "parentId": "bf_model",
+      "position": {
+        "x": 784,
+        "y": 280
+      },
+      "size": {
+        "height": 116,
+        "width": 260
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#FDBA74",
+        "dashed": true,
+        "items": [
+          "GitHub MIT Repo",
+          "Example Boards",
+          "Agent Skill Pack"
+        ],
+        "label": "1. Discovery & Acquisition",
+        "subtitle": "Developer & Architect Channels",
+        "tint": "#FFF7ED"
+      },
+      "id": "bz_acq",
+      "kind": "section",
+      "parentId": "bf_model",
+      "position": {
+        "x": 30,
+        "y": 74
+      },
+      "size": {
+        "height": 496,
+        "width": 310
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#93C5FD",
+        "dashed": true,
+        "items": [
+          "Local Self-Host",
+          "Cloud Free Tier",
+          "1-Click Import"
+        ],
+        "label": "2. Self-Serve Activation",
+        "subtitle": "Zero-friction first win",
+        "tint": "#EFF6FF"
+      },
+      "id": "bz_act",
+      "kind": "section",
+      "parentId": "bf_model",
+      "position": {
+        "x": 392,
+        "y": 74
+      },
+      "size": {
+        "height": 496,
+        "width": 310
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#C4B5FD",
+        "dashed": true,
+        "items": [
+          "Billing Ledger",
+          "Security Advisories",
+          "Product Metrics"
+        ],
+        "label": "4. Operations & Growth Loop",
+        "subtitle": "Ledger, Support & Feedback",
+        "tint": "#F5F3FF"
+      },
+      "id": "bz_ret",
+      "kind": "section",
+      "parentId": "bf_model",
+      "position": {
+        "x": 1126,
+        "y": 74
+      },
+      "size": {
+        "height": 496,
+        "width": 304
+      }
+    },
+    {
+      "data": {
+        "borderColor": "#6EE7B7",
+        "dashed": true,
+        "items": [
+          "Pro $12/seat",
+          "Team $24/seat",
+          "Enterprise VPC"
+        ],
+        "label": "3. Monetization (Hypothesis)",
+        "subtitle": "Validate WTP before billing",
+        "tint": "#ECFDF5"
+      },
+      "id": "bz_rev",
+      "kind": "section",
+      "parentId": "bf_model",
+      "position": {
+        "x": 754,
+        "y": 74
+      },
+      "size": {
+        "height": 496,
+        "width": 320
+      }
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "done": false,
+            "id": "bc1",
+            "text": "Unique payment_intent_id idempotency key"
+          },
+          {
+            "done": false,
+            "id": "bc2",
+            "text": "Transactional outbox -> entitlement grant"
+          },
+          {
+            "done": false,
+            "id": "bc3",
+            "text": "Receipt / Tax invoice PDF export"
+          },
+          {
+            "done": false,
+            "id": "bc4",
+            "text": "Self-serve cancel & data export (.frameboard.json)"
+          }
+        ],
+        "title": "Billing & Compliance Gate"
+      },
+      "id": "bt_chk",
+      "kind": "checklist",
+      "parentId": "bf_tx",
+      "position": {
+        "x": 996,
+        "y": 80
+      },
+      "size": {
+        "height": 196,
+        "width": 424
+      }
+    },
+    {
+      "data": {
+        "milestones": [
+          {
+            "date": "M1",
+            "id": "g1",
+            "status": "active",
+            "title": "MIT Release + Examples"
+          },
+          {
+            "date": "M2",
+            "id": "g2",
+            "status": "planned",
+            "title": "5 Design Partner Calls"
+          },
+          {
+            "date": "M3",
+            "id": "g3",
+            "status": "planned",
+            "title": "Paid Pilot (3 Teams)"
+          },
+          {
+            "date": "M4",
+            "id": "g4",
+            "status": "planned",
+            "title": "Managed Billing GA"
+          }
+        ],
+        "title": "Go-To-Market & Evidence Gates"
+      },
+      "id": "bt_flow",
+      "kind": "timeline",
+      "parentId": "bf_tx",
+      "position": {
+        "x": 40,
+        "y": 80
+      },
+      "size": {
+        "height": 146,
+        "width": 920
+      }
+    },
+    {
+      "data": {
+        "body": "Every customer can export canonical *.frameboard.json anytime — zero proprietary lock-in.",
+        "title": "Anti-Lock-In Trust Signal",
+        "tone": "tip"
+      },
+      "id": "bt_note",
+      "kind": "callout",
+      "parentId": "bf_tx",
+      "position": {
+        "x": 996,
+        "y": 294
+      },
+      "size": {
+        "height": 96,
+        "width": 424
+      }
+    },
+    {
+      "data": {
+        "headers": [
+          "Stage",
+          "User Action",
+          "System Transaction",
+          "Success Metric"
+        ],
+        "rows": [
+          [
+            "Activation",
+            "Import starter board",
+            "POST /api/boards/import",
+            "% opening 2nd board in 7d"
+          ],
+          [
+            "Collaboration",
+            "Agent submits proposal",
+            "proposal.created + SSE beacon",
+            "Proposal apply rate"
+          ],
+          [
+            "Conversion",
+            "Upgrade Team plan",
+            "Stripe webhook -> outbox -> seat entitlement",
+            "Paid team retention >= 80%"
+          ],
+          [
+            "Retention",
+            "Sync to private GitHub",
+            "Octokit branch + PR + sync_jobs",
+            "Weekly active synced repos"
+          ]
+        ],
+        "title": "Key Business & Transaction Events"
+      },
+      "id": "bt_tbl",
+      "kind": "table",
+      "parentId": "bf_tx",
+      "position": {
+        "x": 40,
+        "y": 248
+      },
+      "size": {
+        "height": 142,
+        "width": 920
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "title": "Frameboard — Open-Core Business Architecture (6B)",
+  "viewport": {
+    "x": 20,
+    "y": 20,
+    "zoom": 0.62
+  }
+}
